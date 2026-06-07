@@ -1,0 +1,250 @@
+  body {
+        background: #1a1a1a;
+        color: #e0e0e0;
+    }
+
+    .editor-toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #121212;
+        border-bottom: 2px solid #f39c12;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .editor-toolbar h2 {
+        color: #f39c12;
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .editor-toolbar h2 span {
+        color: #e0e0e0;
+    }
+
+    .toolbar-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-save, .btn-preview, .btn-back {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 500;
+    }
+
+    .btn-save {
+        background: #f39c12;
+        color: #121212;
+    }
+
+    .btn-save:hover {
+        background: #e67e22;
+        transform: translateY(-2px);
+    }
+
+    .btn-preview {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-preview:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    .btn-back {
+        background: #95a5a6;
+        color: white;
+    }
+
+    .btn-back:hover {
+        background: #7f8c8d;
+        transform: translateY(-2px);
+    }
+
+    #gjs {
+        margin-top: 95px;
+        height: calc(100vh - 80px);
+    }
+
+    /* Панель блоков */
+    #custom-blocks-panel {
+        position: fixed;
+        right: 0;
+        top: 95px;
+        width: 280px;
+        height: calc(100vh - 60px);
+        background: #1a1a2e;
+        border-left: 1px solid #2a2a3e;
+        z-index: 9998;
+        overflow-y: auto;
+        padding: 15px;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        transition: right 0.3s ease;
+    }
+
+    #custom-blocks-panel.hidden {
+        right: -280px;
+    }
+
+    #custom-blocks-panel h3 {
+        color: #f39c12;
+    }
+
+    #custom-blocks-panel p {
+        color: #888;
+    }
+
+    .panel-toggle {
+        position: fixed;
+        right: 280px;
+        top: 150px;
+        background: #f39c12;
+        color: #121212;
+        width: 30px;
+        height: 30px;
+        border-radius: 5px 0 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 9999;
+        font-size: 14px;
+        transition: right 0.3s ease;
+    }
+
+    .panel-toggle.hidden {
+        right: 0;
+    }
+
+    .panel-toggle:hover {
+        background: #e67e22;
+    }
+
+    .custom-block-item {
+        padding: 12px 8px;
+        background: #2a2a3e;
+        border: 1px solid #3a3a4e;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+        font-size: 13px;
+        color: #e0e0e0;
+    }
+
+    .custom-block-item:hover {
+        background: #3a3a4e;
+        border-color: #f39c12;
+        transform: translateY(-2px);
+    }
+
+    /* Переопределение стилей GrapesJS */
+    .gjs-one-bg {
+        background: #1a1a2e;
+    }
+
+    .gjs-two-bg {
+        background: #2a2a3e;
+    }
+
+    .gjs-four-bg {
+        background: #3a3a4e;
+    }
+
+    .gjs-color-main {
+        color: #f39c12;
+    }
+
+    .gjs-pn-btn {
+        color: #e0e0e0;
+    }
+
+    .gjs-pn-btn:hover {
+        color: #f39c12;
+    }
+
+    .gjs-cv-canvas {
+        background: #0d1117;
+    }
+/* Разрешаем изменение размеров изображений */
+.gjs-comp-selected img {
+    outline: 2px solid #f39c12 !important;
+    cursor: pointer !important;
+}
+
+/* Показываем контроллеры изменения размера */
+.gjs-resizable-handle {
+    background: #f39c12 !important;
+    border: 1px solid #121212 !important;
+}
+
+.gjs-resizable-handle-tl {
+    top: -5px;
+    left: -5px;
+}
+
+.gjs-resizable-handle-br {
+    bottom: -5px;
+    right: -5px;
+}
+
+/* Разрешаем изменение размеров */
+#gjs iframe body img {
+    max-width: none !important;
+}
+
+/* Стили для выбранного изображения */
+.gjs-frame .gjs-comp-selected {
+    outline: 2px solid #f39c12 !important;
+}
+  
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        #custom-blocks-panel {
+            width: 260px;
+        }
+        #custom-blocks-panel.hidden {
+            right: -260px;
+        }
+        .panel-toggle {
+            right: 260px;
+        }
+        .panel-toggle.hidden {
+            right: 0;
+        }
+        .editor-toolbar h2 {
+            font-size: 14px;
+        }
+        .toolbar-buttons {
+            gap: 6px;
+        }
+        .btn-save, .btn-preview, .btn-back {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+    }

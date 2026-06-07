@@ -1,0 +1,229 @@
+/* Базовые стили для header */
+header {
+    background: #121212;
+    border-bottom: 1px solid #f39c12;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo h1 {
+    margin: 0;
+    line-height: 1;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+    vertical-align: middle;
+    transition: transform 0.2s;
+}
+
+.logo img:hover {
+    transform: scale(1.02);
+}
+
+/* Навигационное меню */
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-item a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.nav-item a:hover {
+    color: #f39c12;
+}
+
+/* Баланс */
+.balance-link {
+    color: #f39c12 !important;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Ссылка админа */
+.admin-link {
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.admin-link:hover {
+    color: #f39c12 !important;
+}
+
+/* Ссылка редактирования товара */
+.edit-product-link {
+    background: rgba(243, 156, 18, 0.15);
+    border: 1px solid #f39c12;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.edit-product-link:hover {
+    background: #f39c12;
+    color: #121212 !important;
+}
+
+/* Аватар */
+.header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f39c12;
+    vertical-align: middle;
+}
+
+.header-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 2px solid #f39c12;
+}
+
+.avatar-link {
+    padding: 0;
+    display: inline-flex;
+}
+
+/* Бургер-меню (скрыто на десктопе) */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.burger-menu span {
+    width: 100%;
+    height: 3px;
+    background: #f39c12;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Анимация открытого бургера */
+.burger-menu.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.burger-menu.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Адаптивность для планшетов и телефонов */
+@media (max-width: 768px) {
+    .burger-menu {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: #1a1a2e;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+        transition: right 0.3s ease;
+        z-index: 999;
+        padding: 80px 20px 20px;
+        overflow-y: auto;
+    }
+    
+    .nav-menu.open {
+        right: 0;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-item a {
+        display: block;
+        padding: 12px 15px;
+        white-space: normal;
+        font-size: 16px;
+    }
+    
+    .admin-link,
+    .edit-product-link {
+        display: inline-block;
+        width: auto;
+    }
+    
+    .avatar-link {
+        display: inline-block;
+    }
+    
+    .header-container {
+        padding: 10px 15px;
+    }
+    
+    .logo img {
+        height: 40px;
+    }
+    
+    .balance-link {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-menu {
+        width: 85%;
+    }
+    
+    .nav-item a {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    .logo img {
+        height: 35px;
+    }
+}
